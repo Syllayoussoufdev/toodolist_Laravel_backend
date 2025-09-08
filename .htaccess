@@ -1,0 +1,19 @@
+# Fichier .htaccess à placer dans C:\xampp\htdocs\todo-app\
+
+# Active la réécriture d'URL
+RewriteEngine On
+
+# Redirige tout vers index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Interdit l'accès aux fichiers de configuration
+<Files "config/*">
+    Require all denied
+</Files>
+
+# Interdit l'accès aux fichiers .htaccess
+<Files ".htaccess">
+    Require all denied
+</Files>
