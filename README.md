@@ -195,9 +195,9 @@ Ce projet est sous licence MIT. Voir le fichier LICENSE pour plus de détails.
 👨‍💻 Auteur
 Sylla Youssouf - Développeur Full-Stack
 
-GitHub: @votre-username
-LinkedIn: Votre Profil
-Email: votre.email@exemple.com
+GitHub: @Syllayoussoufdev
+LinkedIn: www.linkedin.com/in/sylla-youssouf-devweb
+Email: youssoufs1209@gmail.com
 
 🙏 Remerciements
 
