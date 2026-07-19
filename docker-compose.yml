@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    user: "1000:1000"
+    container_name: task_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: bd_phppoo
+      MYSQL_ROOT_PASSWORD: sly1209@
+    volumes:
+      - ./db_data:/var/lib/mysql
+      # Si tu as un fichier .sql pour tes tables, mets-le dans un dossier 'sql'
+      - ./sql:/docker-entrypoint-initdb.d
+
+  app:
+    image: php:8.2-apache
+    container_name: task_app
+    restart: always
+    ports:
+      - "8201:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    # Installation des extensions PHP nécessaires pour MySQL
+    command: >
+      sh -c "a2enmod rewrite && docker-php-ext-install pdo pdo_mysql && apache2-foreground"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: task_phpmyadmin
+    restart: always
+    ports:
+      - "8202:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: sly1209@
